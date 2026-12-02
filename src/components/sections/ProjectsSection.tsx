@@ -6,6 +6,7 @@ import { SupportAgentExperience } from '../experiences/SupportAgentExperience';
 import { OrcaMarineExperience } from '../experiences/OrcaMarineExperience';
 import { HoneypotExperience } from '../experiences/HoneypotExperience';
 import { GradCamXrayExperience } from '../experiences/GradCamXrayExperience';
+import { EursChallengeExperience } from '../experiences/EursChallengeExperience';
 
 interface ProjectRow {
   index: string;
@@ -53,6 +54,14 @@ export const ProjectsSection: React.FC = () => {
       title: 'Pneumonia Detection & Explainability',
       stack: 'Computer Vision · Medical Imaging · Deep Learning',
       description: 'Rapidly prototyped AI model for pneumonia classification from medical radiographs with Grad-CAM feature localization.',
+      hasInteractive: true
+    },
+    {
+      index: '05',
+      id: 'eurs-macvi',
+      title: 'EURS Challenge — MaCVi @ WACV 2027',
+      stack: 'PyTorch · NAFNet · DINOv3 · TensorRT · Jetson Orin',
+      description: 'Underwater image restoration and semantic segmentation placing 6th overall and 5th in Track 2 (172.4 FPS edge model, 0.884M params) across 50 teams.',
       hasInteractive: true
     }
   ];
@@ -133,6 +142,7 @@ export const ProjectsSection: React.FC = () => {
                     {p.id === 'sagarmitra' && <OrcaMarineExperience />}
                     {p.id === 'honeypot' && <HoneypotExperience />}
                     {p.id === 'pneumonia' && <GradCamXrayExperience />}
+                    {p.id === 'eurs-macvi' && <EursChallengeExperience />}
                   </div>
                 )}
               </div>

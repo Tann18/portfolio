@@ -121,6 +121,26 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Track', value: 'AI Agents Contributor' },
       { label: 'Community', value: 'GSSoC 2026' }
     ]
+  },
+  {
+    id: 'eurs-macvi-2027',
+    title: 'EURS Challenge — MaCVi @ WACV 2027',
+    category: 'Underwater Computer Vision & Edge AI',
+    badge: '6th Overall · 5th in Track 2 (50 Teams)',
+    tagline: 'Physics-informed underwater image restoration, dual-stream segmentation, and 172.4 FPS Jetson Orin edge deployment.',
+    whyIBuiltThis: 'Light absorption and scattering severely degrade underwater imagery, making marine-life segmentation and real-time autonomous edge inference difficult.',
+    whatBroke: 'Higher visual restoration quality occasionally stripped fine textures needed for rare marine classes, and early local validation failed to generalize on leaderboard submissions. Solved by pairing RSUIGM physics-based restoration + NAFNet with a dual-stream DINOv3/ConvNeXt segmenter and auditing 5-fold validation.',
+    outcomes: [
+      'Finished 6th overall (0.6413) and 5th in Track 2 (0.4070) among 50 teams and 599 submissions, clearing offline reproduction.',
+      'Built a compact 0.884M-parameter, 9.82 GFLOPs multitask model running at 172.4 FPS on NVIDIA Jetson AGX Orin via ONNX/TensorRT.'
+    ],
+    techStack: ['PyTorch', 'NAFNet', 'DINOv3', 'ConvNeXt', 'ONNX', 'TensorRT', 'Jetson AGX Orin'],
+    links: {},
+    metrics: [
+      { label: 'Overall / Track 2', value: '6th / 5th (50 Teams)' },
+      { label: 'Edge Footprint', value: '0.884M Params · 9.82 GFLOPs' },
+      { label: 'Jetson Orin Speed', value: '172.4 FPS' }
+    ]
   }
 ];
 
@@ -184,6 +204,14 @@ export const WHAT_BROKE_STORIES = [
     rootCause: 'Both agents lacked a monotonic convergence counter and shared conflicting objective functions (fuel minimization vs. depth safety margin).',
     fix: 'Introduced a central Orchestrator with priority hierarchy: Safety constraints strictly dominate efficiency goals, and iterations cap at max 3 rounds.',
     lesson: 'Multi-agent systems require explicit hierarchical arbitration, or they will debate forever.'
+  },
+  {
+    title: 'When Better Restoration Hurt Segmentation',
+    context: 'EURS Challenge — MaCVi @ WACV 2027',
+    incident: 'Restoring degraded underwater images improved visual clarity, yet segmentation scores on rare marine organisms dropped and early local validation gains failed to generalize on competition submissions.',
+    rootCause: 'Aggressive enhancement smoothed subtle boundary textures, and local evaluation splits masked scene-level overfitting.',
+    fix: 'Built a dual-stream DINOv3 + ConvNeXt segmenter consuming both restored (RSUIGM + NAFNet) and original images, and audited our 5-fold validation protocol.',
+    lesson: 'Perceptual visual quality and downstream task features are not identical; always validate generalization across unseen scenes.'
   }
 ];
 
