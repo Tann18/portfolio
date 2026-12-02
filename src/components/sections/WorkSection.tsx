@@ -9,7 +9,10 @@ export const WorkSection: React.FC = () => {
     'Python Programming',
     'LLM Agents',
     'Multi-agent Workflows',
+    'Computer Vision & Deep Learning (PyTorch)',
+    'Edge Deployment (TensorRT, ONNX)',
     'API Integration (REST/JSON)',
+    'Workflow Automation',
     'System Design Fundamentals',
     'Data Handling & Analysis',
     'Technical Communication'
