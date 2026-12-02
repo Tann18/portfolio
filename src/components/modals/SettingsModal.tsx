@@ -4,9 +4,7 @@ import {
   X, 
   Volume2, 
   VolumeX, 
-  Sliders,
-  CheckCircle2,
-  Info
+  Sliders
 } from 'lucide-react';
 
 interface SettingsModalProps {
@@ -72,30 +70,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             >
               {soundEnabled ? 'ACTIVE' : 'MUTED'}
             </button>
-          </div>
-
-          {/* Portfolio Technical Architecture Specs */}
-          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-[11px]">
-            <div className="flex items-center gap-2 text-slate-900 font-bold">
-              <Info className="w-3.5 h-3.5 text-[#f43f8e]" />
-              <span>System & Portfolio Runtime</span>
-            </div>
-            <div className="text-slate-600 space-y-1 text-[10px] leading-relaxed">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Architecture:</span>
-                <span className="font-semibold text-slate-800">React 19 · Vite · Tailwind CSS</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Design System:</span>
-                <span className="font-semibold text-slate-800">Luminous Alabaster with Celestial Drift</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">ATS Verification:</span>
-                <span className="font-semibold text-emerald-600 flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" /> ATS-Optimized PDF
-                </span>
-              </div>
-            </div>
           </div>
 
         </div>
